@@ -93,7 +93,7 @@ select,input[type=text],input[type=number],textarea{background:var(--surface);bo
 /* main layout */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
 @media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
-.treewrap{background:var(--surface2);border:1px solid var(--line);border-radius:10px;overflow:auto;padding:12px;min-width:0;max-height:calc(100vh - 150px)}
+.treewrap{background:var(--surface2);border:1px solid var(--line);border-radius:10px;overflow:auto;padding:12px;min-width:0;max-height:calc(100vh - 150px);overscroll-behavior:contain}
 @media (max-width:980px){.treewrap{max-height:none}}
 .genhead{display:flex;margin-bottom:8px;position:sticky;top:-12px;background:var(--surface2);z-index:2;padding-block:4px}
 .genhead div{flex:none;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}
@@ -240,8 +240,9 @@ select,input[type=text],input[type=number],textarea{background:var(--surface);bo
   .ppick{flex:1 1 100%;max-width:none}
 }
 .measure{position:absolute;left:-100000px;top:0}
-.about{max-width:760px;margin:28px auto 0;padding:14px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.7}
-.about h2{font-size:13.5px;margin:0 0 6px;color:var(--ink);font-weight:700}
+.about{max-width:760px;margin:20px auto 0;padding:8px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.7}
+.about summary{font-size:12.5px;color:var(--muted);cursor:pointer;font-weight:700}
+.about[open] summary{color:var(--ink);margin-bottom:6px}
 .about p{margin:0 0 6px}.about ul{margin:0 0 6px;padding-left:1.3em}
 .about .note{font-size:11.5px}
 body.compact .about{display:none}
@@ -332,7 +333,7 @@ body.compact .drawerx{display:block;flex:none;border:0;background:none;font-size
 }
 .howto{align-self:center;background:none;font-family:inherit;cursor:pointer;line-height:1.5;font-size:12.5px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:2px 12px;text-decoration:none;white-space:nowrap}
 .howto:hover{background:var(--accent);color:var(--accent-ink)}
-.credit{text-align:right;font-size:11.5px;color:var(--muted);margin-top:14px}
+.credit{text-align:right;font-size:11.5px;color:var(--muted);margin-top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px}
 .agrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .agrid label{display:flex;flex-direction:column;font-size:11px;color:var(--muted);gap:1px}
 .agrid select{padding:3px 4px;font-size:13px;color:var(--ink)}
@@ -549,8 +550,7 @@ textarea{width:100%;min-height:120px;font-family:var(--font-num);font-size:12px}
 
 <datalist id="dl-whites"></datalist>
 <datalist id="dl-names"></datalist>
-<section class="about" aria-labelledby="aboutH">
-  <h2 id="aboutH">ウマ娘血統プランナーについて</h2>
+<details class="about"><summary>ウマ娘血統プランナーについて</summary>
   <p>ウマ娘プリティーダービーの因子設計を、血統表の形で計画するためのツールです。親・祖父母・曽祖父母に置くキャラと、赤因子・青因子・緑因子・遺伝子・白因子を入力すると、次の値を自動で計算します。</p>
   <ul>
     <li>赤因子の★合計から見た、育成開始時の適性（芝・ダート・距離・脚質）</li>
@@ -559,9 +559,8 @@ textarea{width:100%;min-height:120px;font-family:var(--font-num);font-size:12px}
     <li>受け継ぐ因子・継承させる因子の★合計（Excelで書き出し可）</li>
   </ul>
   <p>ログイン不要で、入力内容はお使いのブラウザに自動保存されます。血統表はPDF・画像で書き出せます。スマホにも対応しています。</p>
-  <p class="note">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</p>
-</section>
-<p class="credit" id="appUpdated">最終更新：2026年11月19日 18:37</p>
+</details>
+<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月28日 17:36</span></p>
 <div class="toast" id="toast" hidden></div>
 <div id="printArea" hidden></div>
 <div class="ov" id="ovScan" hidden><div class="dlg" role="dialog" aria-labelledby="hScan">
@@ -829,9 +828,9 @@ async function flush(){
   writing=false;setStatus();
 }
 function setStatus(){
-  const el=$('#saveStatus'),t=el.querySelector('span');el.className='status';
+  const el=$('#saveStatus'),t=el.querySelector('span');el.className='status';el.hidden=false;
   if(cloud==='pending'){t.textContent='接続中…';return}
-  if(cloud==='off'){t.textContent='このブラウザに保存';el.title='入力内容はこのブラウザの中に自動で保存されます。別の端末で使うときやバックアップには「書き出し・読み込み」を使ってください。';return}
+  if(cloud==='off'){t.textContent='';el.title='';el.hidden=true;return} /* ブラウザ保存のときは表示しない（自動で保存される） */
   if(cloud==='quota'){el.classList.add('err');t.textContent='保存容量の上限に達しました';return}
   if(cloud==='err'){el.classList.add('err');t.textContent='保存に失敗（再試行中）';return}
   if(dirty.size||writing){el.classList.add('saving');t.textContent='保存中…';return}
