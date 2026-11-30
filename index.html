@@ -169,10 +169,8 @@ select,input[type=text],input[type=number],textarea{background:var(--surface);bo
 .suprow td{color:var(--muted)}
 .c-sup{font-size:10px;padding:0 4px;color:var(--muted);border:1px solid var(--line);border-radius:4px;margin-left:4px;font-weight:400;vertical-align:1px}
 .rs{color:var(--muted);font-size:.9em;font-weight:400}
-.c-w1.tri,.c-tri{background:linear-gradient(180deg,#f3d36b 0%,#d4a52a 45%,#a77b0c 55%,#e2b94a 100%);color:#3a2a00;border-color:#8f6a06;box-shadow:inset 0 1px 0 rgba(255,245,200,.6);font-weight:700}
-.c-w1.tri .s,.c-tri .s{color:#3a2a00}
-.c-w1.sil{background:linear-gradient(180deg,#f4f6f8 0%,#c9d0d6 45%,#9aa4ad 55%,#dfe4e8 100%);color:#26303a;border-color:#7f8a93;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);font-weight:700}
-.c-w1.sil .s{color:#26303a}
+.c-w1.tri,.c-tri{background:color-mix(in srgb,#f2b81c 25%,transparent);color:var(--ink);border-color:#d49a00;box-shadow:inset 0 0 0 1px #d49a00;font-weight:600}
+.c-w1.sil{background:color-mix(in srgb,#a7b1ba 30%,transparent);color:var(--ink);border-color:#7f8a93;box-shadow:inset 0 0 0 1px #7f8a93;font-weight:600}
 .c-w0{color:var(--muted);border-color:var(--line)}
 .c-gc{border:1px dashed var(--f-gene);color:var(--f-gene)}
 .c-gc.sure{border-style:solid;background:color-mix(in srgb,var(--f-gene) 16%,transparent);font-weight:700}
@@ -565,7 +563,7 @@ textarea{width:100%;min-height:120px;font-family:var(--font-num);font-size:12px}
   </ul>
   <p>ログイン不要で、入力内容はお使いのブラウザに自動保存されます。血統表はPDF・画像で書き出せます。スマホにも対応しています。</p>
 </details>
-<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月30日 16:44</span></p>
+<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月30日 16:52</span></p>
 <div class="toast" id="toast" hidden></div>
 <div id="printArea" hidden></div>
 <div class="ov" id="ovScan" hidden><div class="dlg" role="dialog" aria-labelledby="hScan">
@@ -2122,7 +2120,7 @@ function drawTreeCanvas(){
   const chip=(text,st)=>({text,st,w:Math.ceil(tw(text,st.bold?fChipB:fChip))+12});
   const S_={red:{bg:C.redBg,fg:C.red},blue:{bg:C.blueBg,fg:C.blue},green:{bg:C.greenBg,fg:C.green},
     gene:{bg:C.geneBg,fg:C.gene,bd:'#d9a0c6',bold:true},gc:{fg:C.gene,bd:C.gene,dash:true},gcs:{bg:'#f1d9e9',fg:C.gene,bd:C.gene,bold:true},
-    w:{bg:'#ffffff',fg:C.ink,bd:C.line},sil:{grad:['#f4f6f8','#c9d0d6','#9aa4ad','#dfe4e8'],fg:'#26303a',bd:'#7f8a93',bold:true},tri:{grad:['#f3d36b','#d4a52a','#a77b0c','#e2b94a'],fg:'#3a2a00',bd:'#8f6a06',bold:true},
+    w:{bg:'#ffffff',fg:C.ink,bd:C.line},sil:{bg:'#dfe3e7',fg:C.ink,bd:'#7f8a93',bold:true},tri:{bg:'#fbecc0',fg:C.ink,bd:'#d49a00',bold:true},
     more:{bg:'#ffffff',fg:C.muted,bd:C.line},warn:{bg:'#fff3e3',fg:C.warn,bd:C.warn},want:{bg:'#efe8ff',fg:'#6a35d6',bd:'#6a35d6',bold:true},prio:{bg:'#6a35d6',fg:'#ffffff',bd:'#6a35d6',bold:true}};
   const st=s=>s?'★'+s:'';
   const wrap=chips=>{const rows=[];let cur=[],x=0;const max=CW-PAD*2;for(const c of chips){if(cur.length&&x+c.w>max){rows.push(cur);cur=[];x=0}cur.push(c);x+=c.w+CG}if(cur.length)rows.push(cur);return rows};
@@ -2171,7 +2169,7 @@ function drawTreeCanvas(){
   g.fillStyle='#e3e9e5';g.fillRect(M,M+46,W-M*2,22);g.fillStyle=C.muted;g.font='bold 12px '+F;
   for(let d=0;d<=maxD;d++)g.fillText(GEN(d),M+d*(CW+GX)+4,M+57);
   function drawChip(c,x,y){let s=c.st;
-    if(s.grad){const gr=g.createLinearGradient(0,y,0,y+CH),gs=Array.isArray(s.grad)?s.grad:['#d9ad3c','#a57a14','#7d5a08','#b8902a'];[0,.45,.55,1].forEach((o,i)=>gr.addColorStop(o,gs[i]));g.fillStyle=gr}else g.fillStyle=s.bg||'transparent';
+    if(s.grad){const gr=g.createLinearGradient(0,y,0,y+CH),gs=Array.isArray(s.grad)?s.grad:['#d9ad3c','#a57a14','#7d5a08','#b8902a'];(Array.isArray(s.grad)?[0,.48,.52,1]:[0,.45,.55,1]).forEach((o,i)=>gr.addColorStop(o,gs[i]));g.fillStyle=gr}else g.fillStyle=s.bg||'transparent';
     rr(x,y,c.w,CH,4);if(s.bg||s.grad)g.fill();
     if(s.bd){g.strokeStyle=s.bd;g.lineWidth=s.bold?1.5:1;g.setLineDash(s.dash?[3,2]:[]);g.stroke();g.setLineDash([])}
     g.font=s.bold?fChipB:fChip;g.fillStyle=s.fg;
