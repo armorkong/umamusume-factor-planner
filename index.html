@@ -93,8 +93,8 @@ select,input[type=text],input[type=number],textarea{background:var(--surface);bo
 /* main layout */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
 @media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
-.treewrap{background:var(--surface2);border:1px solid var(--line);border-radius:10px;overflow:auto;padding:12px;min-width:0;max-height:calc(100vh - 150px);overscroll-behavior:contain}
-@media (max-width:980px){.treewrap{max-height:none}}
+.treewrap{background:var(--surface2);border:1px solid var(--line);border-radius:10px;overflow:auto;padding:12px;min-width:0;max-height:var(--tw-h,calc(100vh - 150px));overscroll-behavior:contain;position:sticky;top:8px}
+@media (max-width:980px){.treewrap{max-height:none;position:static}}
 .genhead{display:flex;margin-bottom:8px;position:sticky;top:-12px;background:var(--surface2);z-index:2;padding-block:4px}
 .genhead div{flex:none;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}
 .genhead div:first-child{width:var(--card-w)}
@@ -368,7 +368,7 @@ body.compact .drawerx{display:block;flex:none;border:0;background:none;font-size
 .inh b{color:var(--f-red);font-family:var(--font-num);font-weight:600}
 
 /* side */
-.side{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0;position:sticky;top:env(safe-area-inset-top,0px);max-height:calc(100vh - 24px);overflow:auto}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0;position:sticky;top:8px;max-height:var(--side-h,calc(100vh - 24px));overflow:auto;overscroll-behavior:contain}
 @media (max-width:980px){.side{position:static;max-height:none}}
 .tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
 .tabs button{flex:1;border:0;background:transparent;padding:9px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent}
@@ -560,7 +560,7 @@ textarea{width:100%;min-height:120px;font-family:var(--font-num);font-size:12px}
   </ul>
   <p>ログイン不要で、入力内容はお使いのブラウザに自動保存されます。血統表はPDF・画像で書き出せます。スマホにも対応しています。</p>
 </details>
-<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月28日 17:36</span></p>
+<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月30日 15:32</span></p>
 <div class="toast" id="toast" hidden></div>
 <div id="printArea" hidden></div>
 <div class="ov" id="ovScan" hidden><div class="dlg" role="dialog" aria-labelledby="hScan">
@@ -1881,6 +1881,13 @@ function showSample(){let p=S.plans.find(x=>x.sample);
   curId=p.id;UI.cur=curId;saveUI();selId=null;closePlanMenu();$('#planNewPanel').hidden=true;renderAll();
   window.scrollTo({top:0,behavior:'smooth'});toast('使用例を表示しました')}
 $('#showSample').onclick=showSample;
+/* ---------- パソコン幅：血統表と編集パネルの高さを、画面に見えている分いっぱいにする（ページを少し下げても血統表が狭くならない） ---------- */
+{let raf=0;const fit=()=>{raf=0;const tw=$('#treewrap'),sd=document.querySelector('.side');if(!tw)return;
+  if(innerWidth<=980||document.body.classList.contains('compact')){document.documentElement.style.removeProperty('--tw-h');document.documentElement.style.removeProperty('--side-h');return}
+  const h=v=>Math.max(240,Math.round(innerHeight-Math.max(8,v)-12));
+  document.documentElement.style.setProperty('--tw-h',h(tw.getBoundingClientRect().top)+'px');
+  if(sd)document.documentElement.style.setProperty('--side-h',h(sd.getBoundingClientRect().top)+'px')};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(fit)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setTimeout(fit,0);try{const ro=new ResizeObserver(req);ro.observe(document.querySelector('header.top'));ro.observe(document.body)}catch(e){}window.__fitPanes=req}
 /* ---------- 計画の選択欄（フォルダはふだん閉じておき、押したときだけ開く） ---------- */
 const PP_OPEN=new Set();
 function renderPick(){const p=plan();const l=$('#planPickLbl');if(!l)return;l.innerHTML=p?(p.folder?`<span class="fd">📁 ${esc(p.folder)} › </span>`:'')+esc(p.title):'（計画がありません）';l.parentElement.title=p?p.title:'';if(!$('#planPop').hidden)renderPop()}
