@@ -169,10 +169,10 @@ select,input[type=text],input[type=number],textarea{background:var(--surface);bo
 .suprow td{color:var(--muted)}
 .c-sup{font-size:10px;padding:0 4px;color:var(--muted);border:1px solid var(--line);border-radius:4px;margin-left:4px;font-weight:400;vertical-align:1px}
 .rs{color:var(--muted);font-size:.9em;font-weight:400}
-.c-w1.sil{background:color-mix(in srgb,#a7b1ba 30%,transparent);border-color:#7f8a93;box-shadow:inset 0 0 0 1px #7f8a93;font-weight:600}
-.c-w1.tri.trp{background:linear-gradient(180deg,#d9ad3c 0%,#a57a14 45%,#7d5a08 55%,#b8902a 100%);color:#fff;border-color:#9aa4ad;box-shadow:inset 0 0 0 1px #c3cbd2,inset 0 2px 0 rgba(255,240,190,.45);text-shadow:0 1px 1px rgba(0,0,0,.5)}
-.c-w1.tri.trp .s{color:#fff}
-.c-w1.tri,.c-tri{background:color-mix(in srgb,#f2b81c 24%,transparent);color:var(--ink);border-color:#d49a00;box-shadow:inset 0 0 0 1px #d49a00;font-weight:600}
+.c-w1.tri,.c-tri{background:linear-gradient(180deg,#f3d36b 0%,#d4a52a 45%,#a77b0c 55%,#e2b94a 100%);color:#3a2a00;border-color:#8f6a06;box-shadow:inset 0 1px 0 rgba(255,245,200,.6);font-weight:700}
+.c-w1.tri .s,.c-tri .s{color:#3a2a00}
+.c-w1.sil{background:linear-gradient(180deg,#f4f6f8 0%,#c9d0d6 45%,#9aa4ad 55%,#dfe4e8 100%);color:#26303a;border-color:#7f8a93;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);font-weight:700}
+.c-w1.sil .s{color:#26303a}
 .c-w0{color:var(--muted);border-color:var(--line)}
 .c-gc{border:1px dashed var(--f-gene);color:var(--f-gene)}
 .c-gc.sure{border-style:solid;background:color-mix(in srgb,var(--f-gene) 16%,transparent);font-weight:700}
@@ -405,7 +405,8 @@ table.t td.tot{font-weight:600}
 .tw{overflow-x:auto}
 .srcpop{position:fixed;z-index:80;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:6px 10px;font-size:12.5px;line-height:1.6;max-width:min(340px,90vw)}
 .srcpop .sph{font-weight:700;border-bottom:1px solid var(--line);margin-bottom:3px;padding-bottom:2px;display:flex;justify-content:space-between;gap:12px}.srcpop .sph span{color:var(--muted);font-weight:400;font-size:11px}
-[data-src]{cursor:pointer}
+[data-src],#tree [data-tip]{cursor:pointer}
+.c-sup2{font-size:10px;padding:0 4px;border-radius:4px;font-weight:600;white-space:nowrap;border:1px dashed color-mix(in srgb,var(--f-blue) 60%,var(--line));color:var(--f-blue)}
 tr.srcon td{background:color-mix(in srgb,var(--accent) 10%,transparent)}.chip.srcon{outline:2px solid var(--accent)}
 .wqbox{display:flex;align-items:center;gap:8px;margin:4px 0 6px}
 .wqbox .wq-in{flex:1;min-width:0;font-size:16px;padding:6px 8px}
@@ -564,7 +565,7 @@ textarea{width:100%;min-height:120px;font-family:var(--font-num);font-size:12px}
   </ul>
   <p>ログイン不要で、入力内容はお使いのブラウザに自動保存されます。血統表はPDF・画像で書き出せます。スマホにも対応しています。</p>
 </details>
-<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月30日 15:49</span></p>
+<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月30日 16:44</span></p>
 <div class="toast" id="toast" hidden></div>
 <div id="printArea" hidden></div>
 <div class="ov" id="ovScan" hidden><div class="dlg" role="dialog" aria-labelledby="hScan">
@@ -638,7 +639,7 @@ function affinity(n){
   r.side1=r.mp1+r.pp+r.g11+r.g12;r.side2=r.mp2+r.pp+r.g21+r.g22;return r}
 function affBadge(n){const r=affinity(n);if(!r)return'';
   if(r.dup)return `<span class="aff dup">重複</span>`;
-  return `<span class="aff s${r.lv}">${r.sym}${r.total}</span>`}
+  return `<span class="aff s${r.lv}" data-tip="基礎相性値">${r.sym}${r.total}</span>`}
 const labOf=c=>(S&&S.settings&&S.settings.costumeNick&&S.settings.costumeNick[c.id])||c.autoLab;
 /* 検索用の別名（衣装ごと・キャラごと） */
 const ALIAS_CARD={"100102": ["水スペ"], "100103": ["冬スペ"], "100202": ["水スズカ"], "100302": ["赤テイオー"], "100303": ["秋テイオー", "白テイオー"], "100402": ["水マル", "水丸"], "100403": ["巫女マル", "巫女丸"], "100602": ["クリオグリ"], "100603": ["シンオグリ"], "100702": ["水ゴル"], "100802": ["クリウオッカ"], "100901": ["ダスカ"], "100902": ["クリダスカ"], "101003": ["バレタイキ"], "101102": ["ウマネストグラス"], "101103": ["和服グラス"], "101302": ["白マック"], "101303": ["水マック"], "101402": ["ウマネストエル"], "101502": ["正月オペ"], "101601": ["ナリブ"], "101602": ["ナリブ"], "101702": ["秋ルドルフ"], "101703": ["黒ルドルフ"], "101801": ["たわけ"], "101802": ["嫁たわけ"], "101803": ["黒エアグルーヴ", "黒たわけ"], "101902": ["キョンデジ"], "102002": ["ダンスウンス"], "102003": ["水ウンス"], "102102": ["秋タマ"], "102201": ["殿下"], "102202": ["殿下", "嫁殿下"], "102203": ["殿下", "ラーメン殿下"], "102302": ["クリハヤヒデ"], "102303": ["メカハヤヒデ"], "102403": ["猫マヤ"], "102502": ["バレカフェ"], "102602": ["チョコボン"], "102702": ["バレライアン"], "102801": ["ボーノ"], "102802": ["ボーノ", "ハロボノ"], "102902": ["バレユキノ"], "103002": ["ハロライス"], "103003": ["野菜ライス", "おにぎり"], "103102": ["バレネス"], "103103": ["島ネス"], "103202": ["水タキ"], "103203": ["謎タキ"], "103301": ["アヤベ"], "103302": ["クリアヤベ"], "103402": ["秋イナリ"], "103602": ["ハロシャカ"], "103702": ["バレフラッシュ"], "103703": ["水フラ"], "103902": ["秋カワカミ"], "104002": ["秋シチー"], "104003": ["島シチー"], "104202": ["ハロザパ"], "104302": ["秋ウインディ"], "104502": ["ハロクリーク"], "104603": ["白ファル"], "104702": ["秋ロブロイ", "私服ロブロイ"], "104803": ["ハロジョーダン"], "104902": ["クリナカヤマ"], "105003": ["メカタイシン"], "105502": ["ハロマーベラス"], "105802": ["ハロドトウ"], "105902": ["夏ドーベル"], "106002": ["チアネイチャ"], "106102": ["応援キング"], "106402": ["クリパーマー"], "106502": ["ダンスヘリオス"], "106801": ["黒キタ"], "106802": ["白キタ"], "106803": ["赤キタ"], "106902": ["ダンスチヨ"], "107102": ["ダンスアルダン"], "107402": ["クリブライト"], "107403": ["水ブライト"], "107701": ["トプロ"], "107702": ["クリトプロ"], "107703": ["ラーメントプロ"], "107802": ["バレゼファー"], "108202": ["ダンスフライト"], "108302": ["ハロクリスエス"], "108402": ["ダンスギム"], "108502": ["青ルビー", "ダンスルビー"], "108702": ["バレマーチャン"], "108802": ["水クラ"], "108902": ["水シュヴァル"], "109102": ["水ヴィブロス"], "109401": ["ポッケ"], "109402": ["ポッケ", "団長"], "109802": ["太鼓", "タイコ"], "109902": ["水タルマエ"], "110202": ["バレアース"], "110502": ["私服ユニ"], "110702": ["ダンスタップ"], "110802": ["ハロドゥラ"], "110902": ["ドレスクラフト"], "111302": ["水パン", "水フサ"], "111902": ["クリジャーニー", "白ジャーニー"], "112702": ["私服メノ"], "113201": ["ドレスラヴズ"], "100502": ["ダンスフジ"], "104103": ["ダンスバクシン"], "109302": ["秋ケイエス"], "110602": ["秋ヒシミラクル"], "104802": ["夏ジョーダン"], "105302": ["夏バンブー"], "100503": ["応援フジ"]};
@@ -748,7 +749,12 @@ function walk(n,f,d=0,child=null){f(n,d,child);n.parents.forEach(p=>walk(p,f,d+1
 /* 自身と両親の3人が共通して持つ白因子（3人組ごとに判定） */
 function trioOf(n){if(n.parents.length<2||isEmpty(n)||n.parents.some(isEmpty))return null;const st=x=>new Set(x.whites.map(w=>w.n.trim()).filter(Boolean)),a=st(n),b=st(n.parents[0]),c=st(n.parents[1]);return [...a].filter(k=>b.has(k)&&c.has(k))}
 let TRI=new Map(),SIL=new Map(),PTN=new Map();
-function calcTri(){TRI=new Map();SIL=new Map();PTN=new Map();calcWant();const p=plan();if(!p)return;walk(p.root,x=>{if(x.parents.length===2){const st=y=>new Set(y.whites.map(w=>w.n.trim()).filter(Boolean));const [a,b]=x.parents.map(st);[[x.parents[0],a,b],[x.parents[1],b,a]].forEach(([y,m,o])=>{const z=new Set();for(const k of m)if(o.has(k))z.add(k);PTN.set(y.id,z)})}if(x.parents.length===2&&!x.parents.some(isEmpty)){const st=y=>new Set(y.whites.map(w=>w.n.trim()).filter(Boolean)),own=st(x),a=st(x.parents[0]),b=st(x.parents[1]);for(const k of a)if(b.has(k)&&!own.has(k))for(const y of x.parents){if(!SIL.has(y.id))SIL.set(y.id,new Set());SIL.get(y.id).add(k)}}/* 金枠は、自身と自分の両親の3人が持つときに「自身」だけに付ける（親の側は、その親自身の両親とも共通でない限り付けない） */for(const k of trioOf(x)||[]){if(!TRI.has(x.id))TRI.set(x.id,new Set());TRI.get(x.id).add(k)}})}
+/* 金枠・銀枠は親と祖父母だけ：親1人とその両親（祖父母2人）の3人で、全員が持つ白因子＝金枠（3面因子）、3人のうち2人が持つ白因子＝銀枠（2面因子）。持っている人のカードに付ける */
+function calcTri(){TRI=new Map();SIL=new Map();PTN=new Map();calcWant();const p=plan();if(!p)return;
+  const add=(m,id,k)=>{(m.get(id)||m.set(id,new Set()).get(id)).add(k)};
+  for(const P of p.root.parents){const grp=[P,...P.parents.slice(0,2)].filter(x=>!isEmpty(x));if(grp.length<2)continue;
+    const sets=grp.map(x=>new Set(x.whites.map(w=>w.n.trim()).filter(Boolean)));
+    for(const k of new Set(sets.flatMap(z=>[...z]))){const hs=grp.filter((x,i)=>sets[i].has(k));const m=hs.length===3?TRI:hs.length===2?SIL:null;if(m)for(const x of hs)add(m,x.id,k)}}}
 function findNode(id){const pl=plan();if(!pl)return null;let r=null;walk(pl.root,(n,d,c)=>{if(n.id===id)r={n,d,child:c};else if(n.cand&&n.cand.id===id)r={n:n.cand,d,child:c,candOf:n}});return r}
 function maxDepth(n){return n.parents.length?1+Math.max(...n.parents.map(maxDepth)):0}
 const U=()=>new Map(S.settings.useful.map(u=>[u.n,u.p]));
@@ -779,13 +785,15 @@ const srcT=(kind,k)=>{const l=SRC_TIP&&SRC_TIP.get(kind+':'+k);return l&&l.lengt
 let SRC_OPEN=null;
 function closeSrc(){const p=$('#srcPop');if(p)p.hidden=true;if(SRC_OPEN)SRC_OPEN.classList.remove('srcon');SRC_OPEN=null}
 function openSrc(el){closeSrc();let p=$('#srcPop');if(!p){p=document.createElement('div');p.id='srcPop';p.className='srcpop';p.setAttribute('role','dialog');document.body.appendChild(p)}
-  const lines=el.dataset.src.split('\n');p.innerHTML=`<div class="sph">${esc(el.dataset.srck||'')}<span>${lines.length}人</span></div>`+lines.map(x=>`<div>${esc(x)}</div>`).join('');p.hidden=false;
+  const isSrc=el.dataset.src!==undefined,lines=(isSrc?el.dataset.src:el.dataset.tip).split('\n'),hd=isSrc?el.dataset.srck:el.dataset.tiph;p.innerHTML=(hd?`<div class="sph">${esc(hd)}${isSrc?`<span>${lines.length}人</span>`:''}</div>`:'')+lines.map(x=>`<div>${esc(x)}</div>`).join('');p.hidden=false;
   const r=el.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;let x=Math.min(Math.max(8,r.left+12),innerWidth-w-8),y=r.bottom+4;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-4);
   p.style.left=x+'px';p.style.top=y+'px';el.classList.add('srcon');SRC_OPEN=el}
 document.addEventListener('click',e=>{const pop=e.target.closest('#srcPop');if(pop)return;const el=e.target.closest('#summary [data-src],#give [data-src]');
   if(el&&!e.target.closest('a,button,input,select,label')){if(el===SRC_OPEN)closeSrc();else openSrc(el);return}if(SRC_OPEN)closeSrc()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SRC_OPEN)closeSrc()});
-addEventListener('scroll',()=>{if(SRC_OPEN)closeSrc()},true);addEventListener('resize',()=>{if(SRC_OPEN)closeSrc()});
+addEventListener('scroll',()=>{if(SRC_OPEN)closeSrc()},true);
+/* 血統表の中の説明（data-tip）もクリック（タップ）で小窓。カードの選択より先に受け取り、選択は切り替えない */
+$('#tree').addEventListener('click',e=>{const el=e.target.closest('[data-tip]');if(!el)return;e.stopPropagation();e.preventDefault();if(el===SRC_OPEN)closeSrc();else openSrc(el)},true);addEventListener('resize',()=>{if(SRC_OPEN)closeSrc()});
 /* 遺伝子の付与: 親+祖父母の同種赤因子★合計 6〜11で可能性、12以上で確定 */
 function geneCand(n,a){if(!n.parents.length)return[];a=a||agg(n);const r=[];for(const x of APTS){const p=sum(a.apt[x]);if(p>=6)r.push({t:x,p,sure:p>=12})}return r}
 const RANKS=['G','F','E','D','C','B','A','S'];
@@ -902,33 +910,33 @@ function cardHTML(n,d){
   let h=`<div class="card g${Math.min(d,4)}${n.id===selId?' sel':''}${n.status==='plan'?' plan':''}" data-id="${n.id}" tabindex="0" role="button">`;
   const tog=n.parents.length?`<button type="button" class="ctog" data-tog="${n.id}" aria-expanded="${!(UI.collapsed||[]).includes(n.id)}">${(UI.collapsed||[]).includes(n.id)?'▸ 親を表示':'▾ 親を閉じる'}</button>`:'';
   const pill=n.status==='have'?'<span class="pill have">自前</span>':n.status==='rent'?'<span class="pill rent">レンタル</span>':n.status==='plan'?'<span class="pill plan">予定</span>':'';
-  h+=UI.compact?`<div class="gtag">${GEN(d)}</div><div class="chd"><b>${esc(n.name||'（名前なし）')}</b>${affBadge(n)}</div>`:`<div class="gtag">${GEN(d)}</div><div class="chd"><b>${esc(n.name||'（名前なし）')}</b>${affBadge(n)}${ws.length?`<span class="wcnt" title="白因子の数（スキル・レース・シナリオ・隠し因子）">白${ws.length}</span>`:''}${tog}${pill}</div>`;
+  h+=UI.compact?`<div class="gtag">${GEN(d)}</div><div class="chd"><b>${esc(n.name||'（名前なし）')}</b>${affBadge(n)}</div>`:`<div class="gtag">${GEN(d)}</div><div class="chd"><b>${esc(n.name||'（名前なし）')}</b>${affBadge(n)}${ws.length?`<span class="wcnt" data-tip="白因子の数（スキル・レース・シナリオ・隠し因子）">白${ws.length}</span>`:''}${tog}${pill}</div>`;
   const cdc=n.card&&CARD_BY.get(n.card);
   if(UI.compact)return h+compactBody(n,cdc,ws,pill+tog,tri,d)+'</div>';
-  if(cdc)h+=`<div class="costume" title="${esc(cdc.name)}（${esc(labOf(cdc))}）［${esc(cdc.title)}］"><b class="nick">${esc(labOf(cdc))}</b>［${esc(cdc.title)}］</div>`;
+  if(cdc)h+=`<div class="costume"><b class="nick">${esc(labOf(cdc))}</b>［${esc(cdc.title)}］</div>`;
   if(n.memo)h+=`<div class="memo">${esc(n.memo)}</div>`;
   let f='';
   h+=factorQ(n);
   if(f)h+=`<div class="chips">${f}</div>`;
   const sa=startApt(n);
-  if(sa){let t='';for(const x of APTS){const v=sa[x];t+=`<span class="${v&&v.start!==v.base?'up':''}${goals.has(x)?' g':''}" title="${x}：${v?`基本${v.base}→開始時${v.start}（赤因子★${v.pts}）`:'未入力'}">${APT_S[x]}<b>${v?v.start:'-'}</b></span>`}
+  if(sa){let t='';for(const x of APTS){const v=sa[x];t+=`<span class="${v&&v.start!==v.base?'up':''}${goals.has(x)?' g':''}">${APT_S[x]}<b>${v?v.start:'-'}</b></span>`}
     h+=`<div class="apts" aria-label="育成開始時の適性">${t}</div>`}
-  {const gc=geneCand(n);if(gc.length)h+=`<div class="chips" title="親・祖父母の赤因子★合計から見た、この枠に付く遺伝子">${gc.map(g=>`<span class="chip c-gc${g.sure?' sure':''}">${APT_S[g.t]}遺伝子 ${g.sure?'確定':'可能性'}<span class="s">★${g.p}</span></span>`).join('')}</div>`}
-  if(n.green.n)h+=`<div class="chips"><span class="chip c-green" title="${esc(n.green.n)}">${esc(n.green.n)}<span class="s">${starTxt(n.green.s)}</span></span></div>`;
+  {const gc=geneCand(n);if(gc.length)h+=`<div class="chips" data-tip="親・祖父母の赤因子★合計から見た、この枠に付く遺伝子">${gc.map(g=>`<span class="chip c-gc${g.sure?' sure':''}">${APT_S[g.t]}遺伝子 ${g.sure?'確定':'可能性'}<span class="s">★${g.p}</span></span>`).join('')}</div>`}
+  if(n.green.n)h+=`<div class="chips"><span class="chip c-green">${esc(n.green.n)}<span class="s">${starTxt(n.green.s)}</span></span></div>`;
   if(d===0)h+=rootSkillsHTML(true);
   /* 優先白因子でも、サポカ・育成キャラで取れるものを隠す設定のときは「優先」の行に出さず、隠す */
   const pw=pairSort(d>0?ws.filter(x=>isWant(x.n)&&!hideW(x.n)):[],true);
   const wchip=(x,pr)=>{const k=x.n.trim(),t=tri&&tri.has(k),sv=!t&&sil&&sil.has(k),tp=t&&ptn&&ptn.has(k),so=d>0?supD(k):null,sp=so&&!pr,so2=d>0&&!so?supOf(k):null,ow2=d>0&&!ownD(k)?ownOf(k):null;const tt=[];
-    if(tp)tt.push('自身と両親の3人に共通し、組む相手（子のもう一方の親）も持つ白因子');else if(t)tt.push('自身と自分の両親の3人に共通する白因子');else if(sv)tt.push('両親で共通、子は未所持の白因子');
-    if(SKILL_OF(k))tt.push(SKILL_OF(k)+'のヒントが出る'+(RACE_SKILL[k]?'レース因子・継承率（低）':'目覚め因子'));else if(RACE_NOHINT.has(k))tt.push('スキルのヒントが出ないレース因子');if(so)tt.push('サポカで取れる：'+so.join('、'));else if(so2)tt.push(SKILL_OF(k)+'はサポカで取れる：'+so2.join('、'));if(d>0&&ownD(k))tt.push('育成キャラ（'+OWNNAME+'）で取れる：'+ownD(k));else if(ow2)tt.push(SKILL_OF(k)+'は育成キャラ（'+OWNNAME+'）で取れる：'+ow2);
-    return `<span class="chip c-w1${t?' tri':sv?' sil':''}${tp?' trp':''}${CHG&&CHG.has(k)?' chg':''}"${tt.length?` title="${esc(tt.join(' ／ '))}"`:''}>${esc(x.n)}<span class="s">${starTxt(x.s)}</span></span>`};
-  if(pw.length&&!UI.onlyUseful)h+=`<div class="chips prio"><span class="chip c-prio" title="育成ウマ娘で設定した優先白因子">優先</span>${pw.map(x=>wchip(x,true)).join('')}</div>`;
+    if(t)tt.push('金枠（3面因子）：親とその両親（祖父母）の3人全員が持つ因子');else if(sv)tt.push('銀枠（2面因子）：親とその両親（祖父母）の3人のうち、1人だけ持っていない因子');
+    if(SKILL_OF(k))tt.push(SKILL_OF(k)+'のヒントが出る'+(RACE_SKILL[k]?'レース因子':'目覚め因子'));if(so)tt.push('サポカで取れる：'+so.join('、'));if(d>0&&ownD(k))tt.push('育成キャラ（'+OWNNAME+'）で取れる：'+ownD(k));
+    return `<span class="chip c-w1${t?' tri':sv?' sil':''}${CHG&&CHG.has(k)?' chg':''}"${tt.length?` data-tip="${esc(tt.join('\n'))}" data-tiph="${esc(x.n)}"`:''}>${esc(x.n)}<span class="s">${starTxt(x.s)}</span></span>`};
+  if(pw.length&&!UI.onlyUseful)h+=`<div class="chips prio"><span class="chip c-prio" data-tip="育成ウマ娘で設定した優先白因子">優先</span>${pw.map(x=>wchip(x,true)).join('')}</div>`;
   const rest=ws.filter(x=>!pw.includes(x));
   let w='';
   for(const x of n.genes)if(x.t)w+=`<span class="chip c-gene c-gw${CHG&&CHG.has('遺:'+x.t)?' chg':''}">${esc(x.t)}の遺伝子<span class="s">${starTxt(x.s)}</span></span>`;
-  if(UI.onlyUseful){if(ws.length)w+=`<span class="chip c-more">白因子 ${ws.length}種</span>`;if(tri&&tri.size)w+=`<span class="chip c-tri" title="${esc([...tri].join('、'))}">3人共通 ${tri.size}</span>`}
+  if(UI.onlyUseful){if(ws.length)w+=`<span class="chip c-more">白因子 ${ws.length}種</span>`;if(tri&&tri.size)w+=`<span class="chip c-tri">3面 ${tri.size}</span>`}
   else{const hid=[];for(const x of rest){if(d>0&&hideW(x.n))hid.push(x);else w+=wchip(x,false)}
-    if(hid.length)w+=`<span class="chip c-more" title="非表示：${esc(hid.map(x=>x.n+'★'+x.s).join('、'))}">${hideLbl()}分 ${hid.length}種を非表示</span>`}
+    if(hid.length)w+=`<span class="chip c-more" data-tiph="非表示の白因子" data-tip="${esc(hid.map(x=>x.n+'★'+x.s).join('\n'))}">${hideLbl()}分 ${hid.length}種を非表示</span>`}
   if(w)h+=`<div class="chips">${w}</div>`;
   if(false){
     const a=agg(n);let s='';
@@ -944,22 +952,25 @@ function ownSkillList(){return [...OWNSK].map(([n,c])=>({n,c})).sort((a,b)=>OWN_
 function supSkillList(){return [...SUPSK].map(([n,cs])=>({n,cs})).sort((a,b)=>wOrd(a.n)-wOrd(b.n))}
 function rootSkillsHTML(withSup){let h='';const own=ownSkillList();
   if(own.length){h+=`<div class="rsk"><div class="rsh">育成キャラで取れるスキル（${own.length}）</div>`;
-    for(const c of OWN_CAT){const xs=own.filter(x=>x.c===c);if(!xs.length)continue;h+=`<div class="chips rsrow"><span class="rsl">${ownTag(c)}</span>`+xs.map(x=>`<span class="chip c-rs${WANT.has(x.n)?' want':''}" title="${esc(OWNNAME)}の${esc(OWN_TIP[c]||c)}${WANT.has(x.n)?'（優先白因子）':''}">${esc(x.n)}</span>`).join('')+'</div>'}
+    for(const c of OWN_CAT){const xs=own.filter(x=>x.c===c);if(!xs.length)continue;h+=`<div class="chips rsrow"><span class="rsl"><span class="c-own o${OWN_CAT.indexOf(c)}">${esc(c)}</span></span>`+xs.map(x=>`<span class="chip c-rs${WANT.has(x.n)?' want':''}">${esc(x.n)}</span>`).join('')+'</div>'}
     h+=`</div>`}
   if(withSup){const p=plan(),sp=(p&&p.supports)||[];const ss=supSkillList();
-    if(sp.length)h+=`<div class="rsk"><div class="rsh">編成サポカで取れるスキル（${sp.length}枚・${ss.length}種）</div><div class="chips">${ss.map(x=>`<span class="chip c-rs sup${WANT.has(x.n)?' want':''}" title="サポカで取れる：${esc(x.cs.join('、'))}${WANT.has(x.n)?'（優先白因子）':''}">${esc(x.n)}${x.cs.length>1?`<span class="s">×${x.cs.length}</span>`:''}</span>`).join('')}</div></div>`}
+    if(sp.length){h+=`<div class="rsk"><div class="rsh">編成サポカで取れるスキル（${sp.length}枚・${ss.length}種）</div>`;
+      for(const id of sp){const c=SUP_BY.get(+id);if(!c)continue;const xs=[...new Set(supSkills(id))].sort((a,b)=>wOrd(a)-wOrd(b));if(!xs.length)continue;
+        h+=`<div class="chips rsrow"><span class="rsl"><span class="c-sup2">${esc(SUP_R[c[1]]+' '+c[4])}</span></span>${xs.map(n=>`<span class="chip c-rs sup${WANT.has(n)?' want':''}">${esc(n)}</span>`).join('')}</div>`}
+      h+=`</div>`}}
   return h}
 const hideLbl=()=>[UI.hideSup&&'サポカ',UI.hideOwn&&'育成キャラ'].filter(Boolean).join('・');
 function compactBody(n,cdc,ws,extra,tri,d){
-  let h='';if(cdc||extra)h+=`<div class="crow">${cdc?`<span class="costume" title="${esc(cdc.name)}（${esc(labOf(cdc))}）［${esc(cdc.title)}］"><b class="nick">${esc(labOf(cdc))}</b></span>`:'<span></span>'}${extra?`<span class="cact">${extra}</span>`:''}</div>`;
+  let h='';if(cdc||extra)h+=`<div class="crow">${cdc?`<span class="costume"><b class="nick">${esc(labOf(cdc))}</b></span>`:'<span></span>'}${extra?`<span class="cact">${extra}</span>`:''}</div>`;
   let c='';
   if(n.red.t)c+=`<span class="chip c-red${redBad(n)?' bad':''}">${esc(APT_S[n.red.t]||n.red.t)}<span class="s">★${n.red.s||1}</span></span>`;
   if(n.blue.t)c+=`<span class="chip c-blue">${esc(STAT_S[n.blue.t]||n.blue.t)}<span class="s">★${n.blue.s||1}</span></span>`;
   for(const x of n.genes)if(x.t)c+=`<span class="chip c-gene">${esc(APT_S[x.t]||x.t)}遺<span class="s">★${x.s||1}</span></span>`;
-  for(const g of geneCand(n))c+=`<span class="chip c-gc${g.sure?' sure':''}" title="${esc(g.t)}の遺伝子 ${g.sure?'確定':'可能性'}（赤★${g.p}）">${esc(APT_S[g.t])}遺${g.sure?'確':'?'}</span>`;
-  if(ws.length)c+=`<span class="chip c-more" title="${esc(ws.map(w=>w.n+'★'+w.s).join('、'))}">白${ws.length}</span>`;
-  {const wn=d>0?ws.filter(x=>isWant(x.n)):[];if(wn.length)c+=`<span class="chip c-want" title="優先白因子：${esc(wn.map(x=>x.n+'★'+x.s).join('、'))}">優${wn.length}</span>`}
-  if(tri&&tri.size)c+=`<span class="chip c-tri" title="自身と両親の3人に共通：${esc([...tri].join('、'))}">共通${tri.size}</span>`;
+  for(const g of geneCand(n))c+=`<span class="chip c-gc${g.sure?' sure':''}">${esc(APT_S[g.t])}遺${g.sure?'確':'?'}</span>`;
+  if(ws.length)c+=`<span class="chip c-more">白${ws.length}</span>`;
+  {const wn=d>0?ws.filter(x=>isWant(x.n)):[];if(wn.length)c+=`<span class="chip c-want">優${wn.length}</span>`}
+  if(tri&&tri.size)c+=`<span class="chip c-tri">3面${tri.size}</span>`;
   if(c)h+=`<div class="chips">${c}</div>`;else if(isEmpty(n))h+=`<div class="memo">クリックして入力</div>`;
   return h}
 /* ---------- 更新候補（今のカードの下に並べて比べ、よければ入れ替える） ---------- */
@@ -993,9 +1004,8 @@ function candHTML(n,d,child){
   {const old=new Map(n.whites.filter(x=>x.n.trim()).map(x=>[x.n.trim(),x.s])),og=new Map(n.genes.filter(x=>x.t).map(x=>[x.t,x.s]));CHG=new Set();
    for(const x of n.cand.whites){const k=x.n.trim();if(k&&old.get(k)!==x.s)CHG.add(k)}for(const x of n.cand.genes)if(x.t&&og.get(x.t)!==x.s)CHG.add('遺:'+x.t)}
   TRI.delete(n.cand.id);SIL.delete(n.cand.id);PTN.delete(n.cand.id);
-  /* 枠はこの候補で入れ替えたと仮定して判定する。銀枠（組む相手と共通・子は未所持）は候補の親に関係しないので常に出す。
-     金枠・金銀枠は候補の親が今の親と同じときだけ */
-  if(!isEmpty(n.cand)){let t,sv,pt;withFields(n,n.cand,()=>{calcTri();t=TRI.get(n.id);sv=SIL.get(n.id);pt=PTN.get(n.id)});calcTri();if(t&&same&&asked)TRI.set(n.cand.id,t);if(sv)SIL.set(n.cand.id,sv);if(pt)PTN.set(n.cand.id,pt)}
+  /* 枠はこの候補で入れ替えたと仮定して判定する。親の枠の候補は、候補の親（祖父母）が今と同じときだけ出す（祖父母の枠の候補は常に出す） */
+  if(!isEmpty(n.cand)){let t,sv;withFields(n,n.cand,()=>{calcTri();t=TRI.get(n.id);sv=SIL.get(n.id)});calcTri();if(same||d===2){if(t)TRI.set(n.cand.id,t);if(sv)SIL.set(n.cand.id,sv)}}
   let h;try{h=cardHTML(view,d)}finally{CHG=null}
   h=h.replace(/<button type="button" class="ctog"[^>]*>[^<]*<\/button>/,'').replace('<div class="card','<div class="card cand').replace('<div class="gtag">'+GEN(d)+'</div>','<div class="gtag">'+GEN(d)+'</div><div class="ctag">更新候補</div>');
   const pn=n.parents.map(p=>esc(p.name||'未設定')).join('・');
@@ -1004,10 +1014,10 @@ function candHTML(n,d,child){
   let box='<div class="cdiff">';
   if(anc)box+=ask;
   if(isEmpty(n.cand))box+=`<div class="sub">更新後のキャラと因子を入力してください（編集タブで手入力、またはスクショから読み取り）。</div><div class="row">${del}</div>`;
-  else if(!asked)box+=`<div class="sub">上の質問に答えると、更新ボタンが表示されます。銀枠は今も表示しています。親が同じ場合は、金枠・金銀枠も表示します。</div><div class="row">${del}</div>`;
+  else if(!asked)box+=`<div class="sub">上の質問に答えると、更新ボタンが表示されます。親が同じ場合は、金枠・銀枠も表示します。</div><div class="row">${del}</div>`;
   else if(same){
     box+=`<div class="row"><button type="button" class="btn sm primary" data-capply="${n.id}">この内容で更新</button>${del}</div>`}
-  else box+=`<div class="sub">親が違うため、金枠・金銀枠は表示していません（銀枠は表示しています）。更新すると、この枠より先の祖先は空の枠に戻ります。</div><div class="row"><button type="button" class="btn sm primary" data-capply2="${n.id}">更新して継承元を空にする</button>${del}</div>`;
+  else box+=`<div class="sub">親が違うため、金枠・銀枠は表示していません。更新すると、この枠より先の祖先は空の枠に戻ります。</div><div class="row"><button type="button" class="btn sm primary" data-capply2="${n.id}">更新して継承元を空にする</button>${del}</div>`;
   box+='</div>';
   return h.replace(/<\/div>$/,box+'</div>')}
 function candApply(n,clearAnc,d){for(const k of CAND_KEYS)n[k]=n.cand[k];delete n.cand;
@@ -2112,8 +2122,8 @@ function drawTreeCanvas(){
   const chip=(text,st)=>({text,st,w:Math.ceil(tw(text,st.bold?fChipB:fChip))+12});
   const S_={red:{bg:C.redBg,fg:C.red},blue:{bg:C.blueBg,fg:C.blue},green:{bg:C.greenBg,fg:C.green},
     gene:{bg:C.geneBg,fg:C.gene,bd:'#d9a0c6',bold:true},gc:{fg:C.gene,bd:C.gene,dash:true},gcs:{bg:'#f1d9e9',fg:C.gene,bd:C.gene,bold:true},
-    w:{bg:'#ffffff',fg:C.ink,bd:C.line},sil:{bg:'#d6dbe0',fg:C.ink,bd:'#7f8a93',bold:true},tri:{bg:'#fbecc0',fg:C.ink,bd:'#d49a00',bold:true},
-    trp:{grad:true,fg:'#ffffff',bd:'#c3cbd2',bold:true,shadow:true},more:{bg:'#ffffff',fg:C.muted,bd:C.line},warn:{bg:'#fff3e3',fg:C.warn,bd:C.warn},want:{bg:'#efe8ff',fg:'#6a35d6',bd:'#6a35d6',bold:true},prio:{bg:'#6a35d6',fg:'#ffffff',bd:'#6a35d6',bold:true}};
+    w:{bg:'#ffffff',fg:C.ink,bd:C.line},sil:{grad:['#f4f6f8','#c9d0d6','#9aa4ad','#dfe4e8'],fg:'#26303a',bd:'#7f8a93',bold:true},tri:{grad:['#f3d36b','#d4a52a','#a77b0c','#e2b94a'],fg:'#3a2a00',bd:'#8f6a06',bold:true},
+    more:{bg:'#ffffff',fg:C.muted,bd:C.line},warn:{bg:'#fff3e3',fg:C.warn,bd:C.warn},want:{bg:'#efe8ff',fg:'#6a35d6',bd:'#6a35d6',bold:true},prio:{bg:'#6a35d6',fg:'#ffffff',bd:'#6a35d6',bold:true}};
   const st=s=>s?'★'+s:'';
   const wrap=chips=>{const rows=[];let cur=[],x=0;const max=CW-PAD*2;for(const c of chips){if(cur.length&&x+c.w>max){rows.push(cur);cur=[];x=0}cur.push(c);x+=c.w+CG}if(cur.length)rows.push(cur);return rows};
   function model(n,d){
@@ -2131,7 +2141,7 @@ function drawTreeCanvas(){
     if(n.green.n)m.rows.push({k:'chips',rows:wrap([chip(n.green.n+(n.green.s?' ★'+n.green.s:''),S_.green)])});
     const tri=TRI.get(n.id),sil=SIL.get(n.id),ptn=PTN.get(n.id),w=[];
     const ws=sortWhites(n.whites.filter(x=>x.n.trim())),pw=pairSort(d>0?ws.filter(x=>isWant(x.n)&&!hideW(x.n)):[],true),rest=ws.filter(x=>!pw.includes(x));
-    const wc=(x,pr)=>{const k=x.n.trim(),t=tri&&tri.has(k),c=chip(k+' '+st(x.s),t&&ptn&&ptn.has(k)?S_.trp:t?S_.tri:sil&&sil.has(k)?S_.sil:S_.w);return c};
+    const wc=(x,pr)=>{const k=x.n.trim(),t=tri&&tri.has(k),c=chip(k+' '+st(x.s),t?S_.tri:sil&&sil.has(k)?S_.sil:S_.w);return c};
     if(pw.length&&!UI.onlyUseful)m.rows.push({k:'chips',band:true,rows:wrap([chip('優先',S_.prio),...pw.map(x=>wc(x,true))])});
     for(const x of n.genes)if(x.t)w.push(chip(x.t+'の遺伝子 '+st(x.s),S_.gene));
     if(UI.onlyUseful){if(ws.length)w.push(chip('白因子 '+ws.length+'種',S_.more))}
@@ -2161,7 +2171,7 @@ function drawTreeCanvas(){
   g.fillStyle='#e3e9e5';g.fillRect(M,M+46,W-M*2,22);g.fillStyle=C.muted;g.font='bold 12px '+F;
   for(let d=0;d<=maxD;d++)g.fillText(GEN(d),M+d*(CW+GX)+4,M+57);
   function drawChip(c,x,y){let s=c.st;
-    if(s.grad){const gr=g.createLinearGradient(0,y,0,y+CH);gr.addColorStop(0,'#d9ad3c');gr.addColorStop(.45,'#a57a14');gr.addColorStop(.55,'#7d5a08');gr.addColorStop(1,'#b8902a');g.fillStyle=gr}else g.fillStyle=s.bg||'transparent';
+    if(s.grad){const gr=g.createLinearGradient(0,y,0,y+CH),gs=Array.isArray(s.grad)?s.grad:['#d9ad3c','#a57a14','#7d5a08','#b8902a'];[0,.45,.55,1].forEach((o,i)=>gr.addColorStop(o,gs[i]));g.fillStyle=gr}else g.fillStyle=s.bg||'transparent';
     rr(x,y,c.w,CH,4);if(s.bg||s.grad)g.fill();
     if(s.bd){g.strokeStyle=s.bd;g.lineWidth=s.bold?1.5:1;g.setLineDash(s.dash?[3,2]:[]);g.stroke();g.setLineDash([])}
     g.font=s.bold?fChipB:fChip;g.fillStyle=s.fg;
