@@ -368,7 +368,7 @@ body.compact .drawerx{display:block;flex:none;border:0;background:none;font-size
 .inh b{color:var(--f-red);font-family:var(--font-num);font-weight:600}
 
 /* side */
-.side{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0;position:sticky;top:8px;max-height:var(--side-h,calc(100vh - 24px));overflow:auto;overscroll-behavior:contain}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0;position:sticky;top:8px;max-height:var(--side-h,calc(100vh - 24px));height:var(--side-h,auto);overflow:auto;overscroll-behavior:contain}
 @media (max-width:980px){.side{position:static;max-height:none}}
 .tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
 .tabs button{flex:1;border:0;background:transparent;padding:9px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent}
@@ -560,7 +560,7 @@ textarea{width:100%;min-height:120px;font-family:var(--font-num);font-size:12px}
   </ul>
   <p>ログイン不要で、入力内容はお使いのブラウザに自動保存されます。血統表はPDF・画像で書き出せます。スマホにも対応しています。</p>
 </details>
-<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月30日 15:32</span></p>
+<p class="credit"><span class="cnote">非公式のファンツールです。データ等の権利は、株式会社Cygamesに帰属します。</span><span id="appUpdated">最終更新：2026年11月30日 15:43</span></p>
 <div class="toast" id="toast" hidden></div>
 <div id="printArea" hidden></div>
 <div class="ov" id="ovScan" hidden><div class="dlg" role="dialog" aria-labelledby="hScan">
@@ -764,6 +764,13 @@ function aggSrc(src){
   return{src,apt,gene,blue,white,planned};
 }
 const sum=a=>a?a[0]+a[1]:0;
+/* 因子の出どころ（誰が★いくつ持っているか）をマウスオーバーで出すための一覧 */
+let SRC_TIP=null;
+function setSrcTip(src,labs){const m=new Map();const add=(k,n,r,st)=>{if(!st)return;(m.get(k)||m.set(k,[]).get(k)).push(`${n.name||'未設定'}（${labs[r-1]}）★${st}`)};
+  for(const {n,r} of src){if(isEmpty(n))continue;if(n.red.t)add('r:'+n.red.t,n,r,n.red.s);if(n.blue.t)add('b:'+n.blue.t,n,r,n.blue.s);if(n.green.n)add('gr:'+n.green.n,n,r,n.green.s);
+    for(const g of n.genes)if(g.t)add('g:'+g.t,n,r,g.s);for(const w of n.whites){const k=w.n.trim();if(k)add('w:'+k,n,r,w.s)}}
+  SRC_TIP=m}
+const srcT=(kind,k)=>{const l=SRC_TIP&&SRC_TIP.get(kind+':'+k);return l&&l.length?` title="${esc(l.join('\n'))}"`:''};
 /* 遺伝子の付与: 親+祖父母の同種赤因子★合計 6〜11で可能性、12以上で確定 */
 function geneCand(n,a){if(!n.parents.length)return[];a=a||agg(n);const r=[];for(const x of APTS){const p=sum(a.apt[x]);if(p>=6)r.push({t:x,p,sure:p>=12})}return r}
 const RANKS=['G','F','E','D','C','B','A','S'];
@@ -1089,13 +1096,13 @@ function editorHTML(){
 /* ---------- render: summary ---------- */
 function renderGive(){if(!plan())return;const f=(selId&&findNode(selId))||{n:plan().root,d:0,child:null};$('#give').innerHTML=giveHTML(f);applyWq()}
 function giveHTML(f){
-  calcWant();const n=f.n,a=giveAgg(n);
+  calcWant();const n=f.n,a=giveAgg(n);setSrcTip(a.src,['自身','親']);
   let h=`<div><div class="gen">${GEN(f.d)}</div><h2>${esc(n.name||'未設定')} が継承させる因子</h2></div>`;
   const filled=a.src.filter(s=>!isEmpty(s.n)).length;
   h+=`<div><button class="btn sm" id="xlsxGive" data-xid="${n.id}">Excelで書き出す</button></div>`;
   h+=`<p class="hint">このキャラを親にしたときに渡る因子：自身＋親${n.parents.length}人（入力済み ${filled}人）。入力している因子だけを表示します。因子カードを選ぶと、そのカードの集計に切り替わります。</p>`;
   const tri=new Set(trioOf(n)||[]);
-  const tbl=(title,keys,map,label)=>{if(!keys.length)return'';return `<div class="sec"><h3>${title}</h3>${label==='白因子'?wqBox():''}<div class="tw"><table class="t"><thead><tr><th>${label}</th><th>自身</th><th>親</th><th>計</th></tr></thead><tbody>${keys.map(k=>{const r=map[k],wk=label==='白因子'&&isWant(k)&&!RACE_SKILL[k],so=label==='白因子'&&supD(k),ow=label==='白因子'&&ownD(k);return `<tr${rowCls(wk,so,ow)}${label==='白因子'?` data-q="${esc(wqKey(k))}"`:''}><td>${label==='白因子'&&tri.has(k)?`<span class="chip c-tri" title="自身と両親の3人に共通">${raceLblH(k)}</span>`:label==='白因子'?raceLblH(k):esc(k)}${ow?ownTag(ow):''}${so?supTag(so):''}</td><td>${r[0]||''}</td><td>${r[1]||''}</td><td class="tot">${r[0]+r[1]}</td></tr>`}).join('')}</tbody></table></div></div>`};
+  const tbl=(title,keys,map,label)=>{if(!keys.length)return'';return `<div class="sec"><h3>${title}</h3>${label==='白因子'?wqBox():''}<div class="tw"><table class="t"><thead><tr><th>${label}</th><th>自身</th><th>親</th><th>計</th></tr></thead><tbody>${keys.map(k=>{const r=map[k],wk=label==='白因子'&&isWant(k)&&!RACE_SKILL[k],so=label==='白因子'&&supD(k),ow=label==='白因子'&&ownD(k);return `<tr${rowCls(wk,so,ow)}${label==='白因子'?` data-q="${esc(wqKey(k))}"`:''}${srcT({'適性':'r','遺伝子':'g','ステータス':'b','固有スキル':'gr','白因子':'w'}[label],label==='遺伝子'?k.replace(/の遺伝子$/,''):k)}><td>${label==='白因子'&&tri.has(k)?`<span class="chip c-tri" title="自身と両親の3人に共通">${raceLblH(k)}</span>`:label==='白因子'?raceLblH(k):esc(k)}${ow?ownTag(ow):''}${so?supTag(so):''}</td><td>${r[0]||''}</td><td>${r[1]||''}</td><td class="tot">${r[0]+r[1]}</td></tr>`}).join('')}</tbody></table></div></div>`};
   const gm={};for(const {n:s,r} of a.src){if(s.green.n&&s.green.s){(gm[s.green.n]??=[0,0])[r-1]+=s.green.s}}
   const gmap={};for(const x of APTS)if(sum(a.gene[x]))gmap[x+'の遺伝子']=a.gene[x];
   let body='';
@@ -1122,7 +1129,7 @@ function wantSec(white,cols){if(!WANT.size)return'';
     body+=rows.map((r,i)=>{const t=st(r.k),tot=t[0]+t[1];const cls=r.kind==='race'?' class="racerow"':' class="wantrow"';
       const nm=r.kind==='main'?esc(r.k):`<span style="padding-left:1em">${esc(r.k)}</span>`+(r.kind==='race'?'<span class="rs">（レース因子・継承率低）</span>':'');
       const tags=r.kind==='main'?`${ownOf(r.k)?ownTag(ownOf(r.k)):''}${supOf(r.k)?supTag(supOf(r.k)):''}`:'';
-      return `<tr${cls}${i===0?' style="border-top:2px solid var(--line)"':''}><td>${nm}${tags}</td><td>${t[0]||''}</td><td>${t[1]||''}</td><td class="tot">${tot||(r.kind==='main'?'<span class="rs">なし</span>':'')}</td></tr>`}).join('')}
+      return `<tr${cls}${i===0?' style="border-top:2px solid var(--line)"':''}${srcT('w',r.k)}><td>${nm}${tags}</td><td>${t[0]||''}</td><td>${t[1]||''}</td><td class="tot">${tot||(r.kind==='main'?'<span class="rs">なし</span>':'')}</td></tr>`}).join('')}
   return `<div class="sec"><h3>優先白因子</h3><div class="tw"><table class="t"><thead><tr><th>白因子</th><th>${cols[0]}</th><th>${cols[1]}</th><th>計</th></tr></thead><tbody>${body}</tbody></table></div><p class="hint">育成ウマ娘の編集画面で入力した優先白因子ごとに、その白因子、同じスキルのヒントが出る目覚め因子（右回りの目覚めなど）、レース因子の順に並べています。レース因子は継承率（低）で、レース因子★3でスキルの白因子★1程度と言われています（公式の数値は未公表）。</p></div>`}
 function summaryHTML(f){
   calcWant();const {n}=f,p=plan(),goals=new Set();
@@ -1130,7 +1137,7 @@ function summaryHTML(f){
   if(n.parents.length)h+=`<div><button class="btn sm" id="xlsxBtn" data-xid="${n.id}">Excelで書き出す</button></div>`;
   if(f.d===0&&n.parents.length)h+=cmpSec(n);
   if(!n.parents.length)return h+`<p class="empty-note">この枠にはまだ親がいません。親2人・祖父母4人を入力すると、この枠が受け継ぐ因子を集計します。</p>`;
-  const a=agg(n),filled=a.src.filter(s=>!isEmpty(s.n)).length;
+  const a=agg(n),filled=a.src.filter(s=>!isEmpty(s.n)).length;setSrcTip(a.src,['親','祖父母']);
   const np=n.parents.length,ng=a.src.length-np;
   h+=`<p class="hint">集計対象：親${np}人・祖父母${ng}人（入力済み ${filled}人）。入力している因子だけを表示します。因子カードを選ぶと、そのカードの集計に切り替わります。</p>`;
   {const r=affinity(n);if(r){const P=n.parents,nm=x=>esc((x&&x.name)||'未設定'),g=(p,i)=>p&&p.parents[i];
@@ -1142,22 +1149,22 @@ function summaryHTML(f){
   const rows=APTS.filter(x=>sum(a.apt[x]));
   let any=false;
   if(rows.length){any=true;h+=`<div class="sec"><h3>赤因子（★合計）</h3>`;h+=`<div class="tw"><table class="t"><thead><tr><th>適性</th><th>親</th><th>祖父母</th><th>計</th><th>開始時</th></tr></thead><tbody>`;
-    for(const x of rows){const r=a.apt[x]||[0,0];h+=`<tr class="${goals.has(x)?'goal':''}"><td>${x}</td><td>${r[0]}</td><td>${r[1]}</td><td class="tot">${r[0]+r[1]}</td><td>${sa&&sa[x]?(sa[x].start!==sa[x].base?`${sa[x].base}→<b style="color:var(--f-red)">${sa[x].start}</b>`:sa[x].base):'-'}</td></tr>`}
+    for(const x of rows){const r=a.apt[x]||[0,0];h+=`<tr class="${goals.has(x)?'goal':''}"${srcT('r',x)}><td>${x}</td><td>${r[0]}</td><td>${r[1]}</td><td class="tot">${r[0]+r[1]}</td><td>${sa&&sa[x]?(sa[x].start!==sa[x].base?`${sa[x].base}→<b style="color:var(--f-red)">${sa[x].start}</b>`:sa[x].base):'-'}</td></tr>`}
     h+=`</tbody></table></div>`;
     h+=`<p class="hint">開始時＝基本適性に、赤因子★合計1・4・7・10で1段階ずつ加算（最大4段階・Aまで、遺伝子は含めない）。</p></div>`}
   {const grows=APTS.filter(x=>sum(a.gene[x])),gc=geneCand(n,a);
    if(grows.length||gc.length){any=true;h+=`<div class="sec"><h3>遺伝子</h3>`;
-     if(grows.length)h+=`<div class="tw"><table class="t"><thead><tr><th>受け継ぐ遺伝子</th><th>親</th><th>祖父母</th><th>計</th></tr></thead><tbody>${grows.map(x=>{const r=a.gene[x];return `<tr><td>${x}の遺伝子</td><td>${r[0]||''}</td><td>${r[1]||''}</td><td class="tot">${r[0]+r[1]}</td></tr>`}).join('')}</tbody></table></div>`;
+     if(grows.length)h+=`<div class="tw"><table class="t"><thead><tr><th>受け継ぐ遺伝子</th><th>親</th><th>祖父母</th><th>計</th></tr></thead><tbody>${grows.map(x=>{const r=a.gene[x];return `<tr${srcT('g',x)}><td>${x}の遺伝子</td><td>${r[0]||''}</td><td>${r[1]||''}</td><td class="tot">${r[0]+r[1]}</td></tr>`}).join('')}</tbody></table></div>`;
      if(gc.length)h+=`<p class="hint"><b>この育成で付く遺伝子：</b>${gc.map(g=>`<span class="chip c-gc${g.sure?' sure':''}">${g.t}の遺伝子 ${g.sure?'確定':'可能性'}（赤★${g.p}）</span>`).join(' ')}</p>`;
      h+=`</div>`}}
   const bk=STATS.filter(x=>sum(a.blue[x]));
-  if(bk.length){any=true;h+=`<div class="sec"><h3>青因子（★合計）</h3><div class="chips">${bk.map(x=>`<span class="chip c-blue">${x}<span class="s">★${sum(a.blue[x])}</span></span>`).join('')}</div></div>`}
+  if(bk.length){any=true;h+=`<div class="sec"><h3>青因子（★合計）</h3><div class="chips">${bk.map(x=>`<span class="chip c-blue"${srcT('b',x)}>${x}<span class="s">★${sum(a.blue[x])}</span></span>`).join('')}</div></div>`}
   {const gm={};for(const {n:x,r} of a.src){if(x.green.n&&x.green.s){(gm[x.green.n]??=[0,0])[r-1]+=x.green.s}}const gk=Object.keys(gm);
-   if(gk.length){any=true;h+=`<div class="sec"><h3>緑因子（★合計）</h3><div class="chips">${gk.map(k=>`<span class="chip c-green">${esc(k)}<span class="s">★${sum(gm[k])}</span></span>`).join('')}</div></div>`}}
+   if(gk.length){any=true;h+=`<div class="sec"><h3>緑因子（★合計）</h3><div class="chips">${gk.map(k=>`<span class="chip c-green"${srcT('gr',k)}>${esc(k)}<span class="s">★${sum(gm[k])}</span></span>`).join('')}</div></div>`}}
   const wk=Object.keys(a.white).sort((x,y)=>sum(a.white[y])-sum(a.white[x])||(WHITE_ORD.get(x)??90000)-(WHITE_ORD.get(y)??90000)||x.localeCompare(y,'ja'));
   if(wk.length)h+=wantSec(a.white,['親','祖父母']);
   if(wk.length){any=true;h+=`<div class="sec"><h3>白因子（${wk.length}種・★合計）</h3>${wqBox()}`;h+=`<div class="tw"><table class="t"><thead><tr><th>白因子</th><th>親</th><th>祖父母</th><th>計</th></tr></thead><tbody>`;
-    for(const k of wk){const r=a.white[k],wt=isWant(k)&&!RACE_SKILL[k],so=supD(k),ow=ownD(k);h+=`<tr${rowCls(wt,so,ow)} data-q="${esc(wqKey(k))}"><td>${raceLblH(k)}${ow?ownTag(ow):''}${so?supTag(so):''}</td><td>${r[0]||''}</td><td>${r[1]||''}</td><td class="tot">${r[0]+r[1]}</td></tr>`}
+    for(const k of wk){const r=a.white[k],wt=isWant(k)&&!RACE_SKILL[k],so=supD(k),ow=ownD(k);h+=`<tr${rowCls(wt,so,ow)} data-q="${esc(wqKey(k))}"${srcT('w',k)}><td>${raceLblH(k)}${ow?ownTag(ow):''}${so?supTag(so):''}</td><td>${r[0]||''}</td><td>${r[1]||''}</td><td class="tot">${r[0]+r[1]}</td></tr>`}
     h+=`</tbody></table></div></div>`}
   if(!any)h+=`<p class="empty-note">親・祖父母にまだ因子が入力されていません。</p>`;
   return h;
@@ -1887,7 +1894,13 @@ $('#showSample').onclick=showSample;
   const h=v=>Math.max(240,Math.round(innerHeight-Math.max(8,v)-12));
   document.documentElement.style.setProperty('--tw-h',h(tw.getBoundingClientRect().top)+'px');
   if(sd)document.documentElement.style.setProperty('--side-h',h(sd.getBoundingClientRect().top)+'px')};
- const req=()=>{if(!raf)raf=requestAnimationFrame(fit)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setTimeout(fit,0);try{const ro=new ResizeObserver(req);ro.observe(document.querySelector('header.top'));ro.observe(document.body)}catch(e){}window.__fitPanes=req}
+ const req=()=>{if(!raf)raf=requestAnimationFrame(fit)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setTimeout(fit,0);try{const ro=new ResizeObserver(req);ro.observe(document.querySelector('header.top'));ro.observe(document.body)}catch(e){}window.__fitPanes=req;
+ /* 血統表・右の枠の中のスクロール（ホイール・タッチパッド）は、中身が短くて動かないときや端に来たときも、ページ全体に伝えない */
+ const lock=el=>el&&el.addEventListener('wheel',e=>{if(innerWidth<=980||document.body.classList.contains('compact')||e.ctrlKey)return;const dy=e.deltaY;if(!dy||Math.abs(e.deltaX)>Math.abs(dy))return;
+   for(let x=e.target;x&&x!==el.parentElement;x=x.parentElement){if(x.nodeType!==1)continue;const cs=getComputedStyle(x);if(!/(auto|scroll)/.test(cs.overflowY)||x.scrollHeight<=x.clientHeight+1)continue;
+     if(dy<0?x.scrollTop>0:x.scrollTop+x.clientHeight<x.scrollHeight-1)return;if(x===el)break}
+   e.preventDefault()},{passive:false});
+ lock($('#treewrap'));lock(document.querySelector('.side'))}
 /* ---------- 計画の選択欄（フォルダはふだん閉じておき、押したときだけ開く） ---------- */
 const PP_OPEN=new Set();
 function renderPick(){const p=plan();const l=$('#planPickLbl');if(!l)return;l.innerHTML=p?(p.folder?`<span class="fd">📁 ${esc(p.folder)} › </span>`:'')+esc(p.title):'（計画がありません）';l.parentElement.title=p?p.title:'';if(!$('#planPop').hidden)renderPop()}
