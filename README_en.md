@@ -63,6 +63,7 @@ On narrow screens the pedigree is shown vertically. The colour on the left edge 
 
 * **Example**: shows a ready-made plan you can play with (changes are not saved). Use "Duplicate plan" to keep a copy as your own.
 * **▾ Hide parents / ▸ Show parents**: fold or unfold the ancestors of a card.
+* **Shrink a card**: hover over a card (always shown on phones) and press the small "－" button on its top-right corner to show just that card in the compact style; "＋" restores it. The button sits on the corner, so the card size does not change. Whether a card is shrunk is saved in the plan, so it carries over in JSON export/import.
 * **Tap for details**: tapping the affinity, the white-spark count, the "Priority" row or a white spark on a card opens a small popup (who holds it, gold / silver frame, whether your Support Cards or trainee can give it).
 * On PC, drag the pedigree with the mouse to scroll it.
 
@@ -158,7 +159,7 @@ On narrow screens the pedigree is shown vertically. The colour on the left edge 
 
 * Your input is saved automatically in the browser. Data is lost if you use private browsing or clear the browser's website data. On iPhone, Safari may delete website data that has not been used for a long time, so **export a JSON backup regularly**.
 * **Export everything to JSON** saves all plans, My Veterans and settings. **Export current plan only** saves one plan.
-* To restore, open **Export / Import**, choose the JSON file, then **Add as new plan** or **Replace everything**.
+* To restore, open **Export / Import**, choose the JSON file, then **Add as new plan** or **Replace everything**. When a plan with the same name exists, you can choose **Overwrite** or **Add as a separate plan**. After deleting a plan or replacing everything, the plan you opened most recently is shown.
 
 ---
 
